@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setCategory } from "../features/products/productSlice";
 import {
     FaFacebookF,
     FaInstagram,
@@ -7,7 +9,22 @@ import {
     FaGithub,
 } from "react-icons/fa";
 
+
 const Footer = () => {
+
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const handleCategoryClick = (category) => {
+        dispatch(setCategory(category));
+        navigate("/");
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
+    };
+
+
     return (
         <footer className="bg-black text-white mt-10">
             <div className="max-w-7xl mx-auto px-4 py-10">
@@ -103,10 +120,43 @@ const Footer = () => {
                         </h3>
 
                         <ul className="space-y-3 text-gray-400">
-                            <li>Electronics</li>
-                            <li>Jewelery</li>
-                            <li>Men's Clothing</li>
-                            <li>Women's Clothing</li>
+
+                            <li
+                                className="cursor-pointer hover:text-white"
+                                onClick={() =>
+                                    handleCategoryClick("electronics")
+                                }
+                            >
+                                Electronics
+                            </li>
+
+                            <li
+                                className="cursor-pointer hover:text-white"
+                                onClick={() =>
+                                    handleCategoryClick("jewelery")
+                                }
+                            >
+                                Jewelery
+                            </li>
+
+                            <li
+                                className="cursor-pointer hover:text-white"
+                                onClick={() =>
+                                    handleCategoryClick("men's clothing")
+                                }
+                            >
+                                Men's Clothing
+                            </li>
+
+                            <li
+                                className="cursor-pointer hover:text-white"
+                                onClick={() =>
+                                    handleCategoryClick("women's clothing")
+                                }
+                            >
+                                Women's Clothing
+                            </li>
+
                         </ul>
                     </div>
 
