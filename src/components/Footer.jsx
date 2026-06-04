@@ -184,7 +184,7 @@ const Footer = () => {
 
                     <p className="text-gray-500 text-sm mt-2">
                         Design & Developed with ❤️ by{" "}
-                        <span className="font-semibold text-blue-400">
+                        <span className="font-semibold text-yellow-400">
                             Rahul Gothi
                         </span>
                     </p>
