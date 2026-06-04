@@ -1,25 +1,39 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../features/cart/cartSlice";
+import { fetchProductById, clearProduct } from "../features/products/productSlice";
 
 
 const ProductPage = () => {
     const { id } = useParams();
-    const [product, setProduct] = useState(null);
     const dispatch = useDispatch();
 
+    const { product, loading } = useSelector(
+        (state) => state.products
+    );
+
     useEffect(() => {
-        axios
-            .get(`https://fakestoreapi.com/products/${id}`)
-            .then((res) => setProduct(res.data));
-    }, [id]);
+        dispatch(fetchProductById(id));
+
+        return () => {
+            dispatch(clearProduct());
+        };
+    }, [dispatch, id]);
+
+    if (loading) {
+        return (
+            <div className="text-center mt-10">
+                Loading Product...
+            </div>
+        );
+    }
 
     if (!product) {
         return (
             <div className="text-center mt-10">
-                Loading Product...
+                Product Not Found
             </div>
         );
     }

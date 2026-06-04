@@ -12,6 +12,19 @@ export const fetchProducts = createAsyncThunk(
     }
 );
 
+// Single Product
+export const fetchProductById = createAsyncThunk(
+    "products/fetchProductById",
+    async (id) => {
+        const response = await axios.get(
+            `https://fakestoreapi.com/products/${id}`
+        );
+
+        return response.data;
+    }
+);
+
+
 const productSlice = createSlice({
     name: "products",
     initialState: {
@@ -19,6 +32,7 @@ const productSlice = createSlice({
         search: "",
         category: "all",
         loading: false,
+        product: null,
     },
     reducers: {
         setSearch: (state, action) => {
@@ -26,6 +40,9 @@ const productSlice = createSlice({
         },
         setCategory: (state, action) => {
             state.category = action.payload;
+        },
+        clearProduct: (state) => {
+            state.product = null;
         },
     },
     extraReducers: (builder) => {
@@ -40,11 +57,29 @@ const productSlice = createSlice({
             .addCase(fetchProducts.rejected, (state) => {
                 state.loading = false;
                 toast.error("Failed to load products!");
+            })
+
+            // Single Product
+            .addCase(fetchProductById.pending, (state) => {
+                state.loading = true;
+            })
+
+            .addCase(fetchProductById.fulfilled, (state, action) => {
+                state.loading = false;
+                state.product = action.payload;
+            })
+
+            .addCase(fetchProductById.rejected, (state) => {
+                state.loading = false;
             });
+
     },
 });
 
-export const { setSearch, setCategory } =
-    productSlice.actions;
+export const {
+    setSearch,
+    setCategory,
+    clearProduct,
+} = productSlice.actions;
 
 export default productSlice.reducer;
