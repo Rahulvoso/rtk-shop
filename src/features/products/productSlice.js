@@ -1,12 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
+import api from "../../api/axios";
+
 import axios from "axios";
 
 export const fetchProducts = createAsyncThunk(
     "products/fetch",
     async () => {
-        const res = await axios.get(
-            "https://fakestoreapi.com/products"
+        const res = await api.get(
+            "/products"
         );
         return res.data;
     }
@@ -16,8 +18,8 @@ export const fetchProducts = createAsyncThunk(
 export const fetchProductById = createAsyncThunk(
     "products/fetchProductById",
     async (id) => {
-        const response = await axios.get(
-            `https://fakestoreapi.com/products/${id}`
+        const response = await api.get(
+            `/products/${id}`
         );
 
         return response.data;

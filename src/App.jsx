@@ -5,8 +5,13 @@ import CartPage from "./pages/CartPage";
 import ProductPage from "./pages/ProductPage";
 import NotFound from "./pages/NotFound";
 import Footer from "./components/Footer";
+import { loadClientIP } from "./api/clientInfo";
+import { useEffect } from "react";
 
 function App() {
+  useEffect(() => {
+    loadClientIP();
+  }, []);
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar />
